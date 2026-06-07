@@ -12,7 +12,30 @@ type ListNode struct {
 	Next *ListNode
 }
 
-func detectCycle(head *ListNode) *ListNode {
-	var res ListNode
-	return &res
+func detectcycle(head *listnode) *listnode {
+	slow := head
+	fast := head
+	// サイクルがあるかを判定
+	for fast != nil && fast.Next != nil {
+		slow = slow.Next
+		fast = fast.Next.Next
+
+		if slow == fast {
+			break
+		}
+	}
+
+	// サイクルがない場合
+	if fast == nil || fast.Next == nil {
+		return nil
+	}
+
+	slow = head
+
+	// サイクルある前提でindex確認
+	for fast != slow {
+		slow = slow.Next
+		fast = fast.Next
+	}
+	return slow
 }

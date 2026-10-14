@@ -1,14 +1,14 @@
 // time: 247sec
 
-package main
+package linkedlistcycle
 
-func hasCycle(head *ListNode) bool {
+func hasCycleStep3(head *ListNode) bool {
 	slow := head
 	fast := head
 
 	for fast != nil && fast.Next != nil {
 		slow = slow.Next
-		false = fast.Next
+		fast = fast.Next.Next
 		if slow == fast {
 			return true
 		}
